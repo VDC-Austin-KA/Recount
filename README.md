@@ -1,57 +1,38 @@
 # Recount
 
-Local voice dictation for Windows. The speech model runs on your own machine — your audio
-is never uploaded, stored, or transmitted.
+Local voice dictation for Windows 10 and 11. The speech model runs on the computer, and the recording is not uploaded.
 
-Built for people who document for a living: legal, field inspection, clinical notes.
+Product page: https://ackerworks.com/
 
-**→ [recount site](https://vdc-austin-ka.github.io/recount-site/)**
+## Download
 
----
+Current build: [Recount 0.3.1](https://github.com/VDC-Austin-KA/Recount/releases/download/v0.3.1/Recount-0.3.1-windows.zip)
 
-## Status: not yet released
+Extract the zip and keep these files in the same folder:
 
-There is no download here yet. This repository exists so the application's update check
-has somewhere to look; releases will be published here when the software is ready to sell.
+- recount.exe
+- sherpa-onnx-c-api.dll
+- onnxruntime.dll
+- onnxruntime_providers_shared.dll
 
-**Before the first release:**
+Then run recount.exe. No administrator rights are needed. This build is not code-signed, so Windows may warn before the program starts.
 
-- The installer must be code-signed. An unsigned build triggers a SmartScreen warning,
-  which is unacceptable for a product whose premise is handling confidential audio.
-- Accuracy needs validating against real recorded speech. Every figure measured so far
-  comes from synthesised voices, which are cleaner than a person in a room.
-- The remote-desktop insertion path needs testing in a real Citrix and RDP session.
+Use this 0.3.1 download. Earlier builds cannot activate a key from the current checkout.
+
+## Trial and licence
+
+A 14-day trial is included. After the trial, each dictation take is limited to 10 seconds until a licence key is entered.
+
+A licence is a one-time purchase of $29.99 for two machines: https://ackerworks.com/
 
 ## What it does
 
-- **Runs entirely offline.** The model is embedded in the program. There is no upload path
-  in the software, no account, and no server.
-- **Works where dictation usually fails.** Three text-insertion methods, because no single
-  one reaches everywhere — ordinary typing, clipboard paste for Teams and Java targets,
-  and real key presses for Citrix and locked-down remote desktops.
-- **Ships domain vocabulary** for legal, field inspection and clinical work, already
-  loaded rather than waiting for you to add words one at a time.
-- **One-time purchase.** No subscription, no per-seat setup fee, no minute allowance.
+- Runs offline. The model is included in the program.
+- Turns speech into text on the computer.
+- Includes a 14-day trial, then a one-time licence.
 
-## Measured accuracy
-
-**6.5%** word error rate across legal, inspection and clinical phrasing, on synthesised
-speech. The test set, the audio generator and the harness will ship with the source so the
-figure can be reproduced rather than taken on trust.
-
-Two results from building it that changed the product:
-
-- A model **3.3× larger** improved this by only 1.3 percentage points while costing 3.8×
-  the latency — and fixed *zero* homophone errors, because *principal* versus *principle*
-  is resolved by meaning, not acoustics. That killed a planned cloud tier: no acoustic
-  model fixes those, so a bigger remote one would not either.
-- Domain dictionaries improve their own field by ~2pp and **damage others by about as
-  much** — the inspection vocabulary costs legal a full 2pp, cancelling its own gain. So
-  they are opt-in, and off by default. Always-on would have been worthless on average.
+Text insertion into Citrix and remote desktop sessions has not been tested in a live session.
 
 ## Privacy
 
-Nothing is collected. Audio is converted to text in memory on your machine and discarded.
-Two things leave the computer, neither containing anything you dictated: a weekly licence
-check that sends only your key, and a daily check for a newer version. Blocking the
-application in your firewall prevents both and does not disable dictation.
+Audio is converted to text on the machine. The privacy policy is at https://ackerworks.com/privacy
